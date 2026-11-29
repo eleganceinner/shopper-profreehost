@@ -42,7 +42,7 @@ jobs:
         run: php artisan key:generate --force
 
       - name: Install frontend dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Compile frontend assets
         run: npm run build
