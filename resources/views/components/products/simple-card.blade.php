@@ -1,0 +1,26 @@
+@blaze
+
+@props([
+    'product',
+])
+
+<div class="relative group">
+    <x-products.thumbnail :$product />
+
+    <div class="flex justify-between mt-4">
+        <div>
+            <h3 class="text-sm font-medium text-zinc-700">
+                <x-link :href="route('single-product', $product)">
+                    <span aria-hidden="true" class="absolute inset-0"></span>
+                    {{ $product->name }}
+                </x-link>
+            </h3>
+            @if ($product->brand_id)
+                <p class="mt-1 text-sm text-zinc-500">
+                    {{ $product->brand->name }}
+                </p>
+            @endif
+        </div>
+        <x-products.price :$product />
+    </div>
+</div>

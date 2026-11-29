@@ -1,0 +1,4 @@
+@import '../../vendor/shopper/framework/resources/css/theme.css';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../../resources/views/**/*.blade.php';

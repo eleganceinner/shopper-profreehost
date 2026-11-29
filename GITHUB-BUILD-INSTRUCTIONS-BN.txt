@@ -1,0 +1,24 @@
+Shopper ProFreeHost Build — বাংলা নির্দেশনা
+
+এই সোর্স ZIP-এ GitHub Actions workflow যোগ করা হয়েছে। এটি GitHub-এর সার্ভারে:
+1) PHP 8.4 দিয়ে Composer dependency install করবে (vendor/ তৈরি হবে)
+2) Node.js দিয়ে npm dependency install করবে
+3) npm run build চালিয়ে public/build/manifest.json তৈরি করবে
+4) Shopper_ProFreeHost_READY.zip নামে artifact তৈরি করবে
+
+গুরুত্বপূর্ণ: এই ZIP-এ workflow যোগ করা হয়েছে, কিন্তু GitHub-এ আপনার হয়ে repository তৈরি বা workflow চালানো হয়নি। Build চালাতে আপনার GitHub account-এ source repository publish করতে হবে।
+
+GitHub Desktop দিয়ে (Terminal/Bash ছাড়া):
+1. https://desktop.github.com/ থেকে GitHub Desktop ইনস্টল করুন এবং GitHub account-এ Sign in করুন।
+2. এই source ZIP কম্পিউটারে Extract করুন। Extract করা project folder-টি GitHub Desktop-এ File > Add Local Repository দিয়ে যোগ করুন। যদি GitHub Desktop বলে এটি Git repository নয়, Create a Repository অপশন দিয়ে ওই folder-এই repository তৈরি করুন।
+3. GitHub Desktop-এ Publish repository চাপুন। Repository Public বা Private যেটি চান সেটি বেছে Publish করুন।
+4. Publish শেষ হলে GitHub website-এ repository খুলুন। Actions tab-এ গিয়ে “Build Shopper for ProFreeHost” workflow নির্বাচন করুন।
+5. Run workflow চাপুন; branch হিসেবে main বা master নির্বাচন করে Run workflow দিন।
+6. Build শেষ হলে workflow run খুলে নিচে Artifacts অংশ থেকে Shopper_ProFreeHost_READY ডাউনলোড করুন এবং ZIP Extract করুন।
+7. Extract করা READY ZIP-এর সব ফাইল ProFreeHost cPanel File Manager-এর htdocs-এ আপলোড করুন। এরপর ব্রাউজারে https://আপনার-ডোমেইন/install.php খুলে installer চালান।
+
+নোট:
+- GitHub Actions workflow সফল হলেই শুধু READY ZIP তৈরি হবে। লাল Failed দেখালে Build log-এর error ঠিক না করে ZIP ব্যবহার করবেন না।
+- ProFreeHost-এর upload limit 20 MB হলে READY ZIP বা vendor ফোল্ডার upload-এ সমস্যা হতে পারে। cPanel File Manager-এর upload limit-ও যাচাই করুন; প্রয়োজনে FTP client দিয়ে আপলোড করতে হবে।
+- GitHub repository-তে .env বা বাস্তব database/admin password দেবেন না। Workflow temporary .env তৈরি করে package থেকে বাদ দেয়।
+- READY ZIP তৈরি হওয়া মানেই ProFreeHost-এ runtime পরীক্ষা সম্পন্ন হওয়া নয়; hosting-এ installer চালিয়ে database ও permissions যাচাই করতে হবে।

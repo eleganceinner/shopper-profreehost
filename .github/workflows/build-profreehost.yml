@@ -1,0 +1,67 @@
+name: Build Shopper for ProFreeHost
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath, ctype, curl, dom, fileinfo, gd, intl, mbstring, openssl, pdo_mysql, tokenizer, xml, zip
+          coverage: none
+          tools: composer:v2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Prepare temporary environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate --force
+
+      - name: Install PHP dependencies
+        run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Compile frontend assets
+        run: npm run build
+
+      - name: Verify required build output
+        run: |
+          test -f vendor/autoload.php
+          test -f public/build/manifest.json
+          php -r "require 'vendor/autoload.php'; echo 'Composer autoload OK'.PHP_EOL;"
+
+      - name: Prepare hosting package
+        run: |
+          mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
+          rm -f .env
+          rm -rf node_modules .git .github
+          zip -qr Shopper_ProFreeHost_READY.zip . \
+            -x 'tests/*' 'phpunit.xml' '.phpunit.cache/*' 'storage/logs/*' 'storage/framework/cache/data/*' 'storage/framework/sessions/*' 'storage/framework/views/*'
+
+      - name: Upload ready-to-upload ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shopper_ProFreeHost_READY
+          path: Shopper_ProFreeHost_READY.zip
+          if-no-files-found: error
+          retention-days: 7

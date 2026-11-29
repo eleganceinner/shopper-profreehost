@@ -1,0 +1,24 @@
+{
+  "agents": [
+    "claude_code",
+    "junie"
+  ],
+  "guidelines": true,
+  "herd_mcp": false,
+  "mcp": true,
+  "nightwatch_mcp": false,
+  "packages": [
+    "shopper/framework"
+  ],
+  "sail": false,
+  "skills": [
+    "fluxui-development",
+    "livewire-development",
+    "volt-development",
+    "pest-testing",
+    "tailwindcss-development",
+    "extending-shopper",
+    "developing-shopper",
+    "shopper-livewire"
+  ]
+}
