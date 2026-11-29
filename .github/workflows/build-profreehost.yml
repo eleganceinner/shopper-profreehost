@@ -36,7 +36,7 @@ jobs:
         run: cp .env.example .env
 
       - name: Install PHP dependencies
-        run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+        run: composer update --no-dev --prefer-dist --no-interaction --no-progress
 
       - name: Generate application key
         run: php artisan key:generate --force
