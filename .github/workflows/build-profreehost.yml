@@ -1,3 +1,4 @@
+
 name: Build Shopper for ProFreeHost
 
 on:
@@ -12,6 +13,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -31,12 +33,13 @@ jobs:
           cache: npm
 
       - name: Prepare temporary environment
-        run: |
-          cp .env.example .env
-          php artisan key:generate --force
+        run: cp .env.example .env
 
       - name: Install PHP dependencies
         run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+
+      - name: Generate application key
+        run: php artisan key:generate --force
 
       - name: Install frontend dependencies
         run: npm ci
