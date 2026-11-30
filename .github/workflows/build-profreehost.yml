@@ -53,6 +53,14 @@ jobs:
           test -f public/build/manifest.json
           php -r "require 'vendor/autoload.php'; echo 'Composer autoload OK'.PHP_EOL;"
 
+      
+      - name: Verify Composer and frontend files
+        run: |
+          test -f vendor/autoload.php
+          test -f vendor/composer/autoload_static.php
+          test -f public/build/manifest.json
+          echo "All required files are present."
+
       - name: Prepare hosting package
         run: |
           mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
@@ -60,6 +68,7 @@ jobs:
           rm -rf node_modules .git .github
           zip -qr Shopper_ProFreeHost_READY.zip . \
             -x 'tests/*' 'phpunit.xml' '.phpunit.cache/*' 'storage/logs/*' 'storage/framework/cache/data/*' 'storage/framework/sessions/*' 'storage/framework/views/*'
+          unzip -l Shopper_ProFreeHost_READY.zip | grep -E 'vendor/autoload.php|vendor/composer/autoload_static.php|public/build/manifest.json'
 
       - name: Upload ready-to-upload ZIP
         uses: actions/upload-artifact@v4
